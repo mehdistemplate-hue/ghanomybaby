@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ghaniyah</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #111; /* dark black shade */
+    overflow-x: hidden;
+    color: #fff;
+}
+h1 {
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.photo {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="section visible">
+    <h1>Happy Birthday Ghaniyah ❤️</h1>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery"></div>
+
+<!-- AUDIO -->
+<audio id="birthdayAudio" autoplay loop>
+    <source src="https://assets.mixkit.co/sfx/download/mixkit-happy-birthday-crowd-01-499.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const gallery = document.getElementById('gallery');
+
+// List of image links
+const imageLinks = [
+"https://i.postimg.cc/cJKmHyYb/1-jpg.jpg",
+"https://i.postimg.cc/FRCNxS1z/2-jpg.jpg",
+"https://i.postimg.cc/02P1JZVd/3-jpg.jpg",
+"https://i.postimg.cc/Dy2Rz0zj/4-jpg.jpg",
+"https://i.postimg.cc/VLLH8h7T/5-jpg.jpg",
+"https://i.postimg.cc/cHSX5kgV/6-jpg.jpg",
+"https://i.postimg.cc/4dsQ1Kq0/7-jpg.jpg",
+"https://i.postimg.cc/J0gXStYk/8-jpg.jpg",
+"https://i.postimg.cc/nV5QFjTv/9-jpg.jpg",
+"https://i.postimg.cc/252VPVVr/10-jpg.jpg",
+"https://i.postimg.cc/YjK91Fyg/11-jpg.jpg"
+];
+
+// Add images to gallery
+imageLinks.forEach(link => {
+    const img = document.createElement('img');
+    img.className = 'photo';
+    img.src = link;
+
+    const section = document.createElement('div');
+    section.className = 'section';
+    section.appendChild(img);
+    gallery.appendChild(section);
+});
+
+// Fade-in effect on scroll
+function checkVisible() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+            section.classList.add('visible');
+        }
+    });
+}
+window.addEventListener('scroll', checkVisible);
+
+// Continuous confetti
+function startConfetti() {
+    const colors = ['#ff0040','#ff7f00','#ffff00','#00ff00','#00ffff','#0040ff','#ff00ff'];
+    setInterval(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.width = (5 + Math.random()*10) + 'px';
+        confetti.style.height = (5 + Math.random()*10) + 'px';
+        confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }, 100);
+}
+startConfetti();
+
+// Play audio
+document.getElementById('birthdayAudio').play();
+</script>
+
+</body>
+</html>
+
